@@ -454,7 +454,7 @@ impl RustLibrary {
         o.composite_body.process(&mut pass_meta, &self.output_master, &m.type_all, &m.type_struct_class, &m.type_disposable, &o.unmanaged_conversion, &o.composite_body_unmanaged, &o.composite_body_to_unmanaged, &o.composite_body_as_unmanaged)?;
         o.composites.process(&mut pass_meta, &self.output_master, &m.type_all, &o.composite_ty, &o.composite_body)?;
         o.delegates_class.process(&mut pass_meta, &self.output_master, &m.type_all, &o.unmanaged_names, &o.unmanaged_conversion)?;
-        o.delegates_signature.process(&mut pass_meta, &self.output_master, &m.type_all)?;
+        o.delegates_signature.process(&mut pass_meta, &self.output_master, &m.type_all, &o.unmanaged_conversion)?;
         o.slices.process(&mut pass_meta, &self.output_master, &m.type_all, &m.type_managed_conversion, &o.unmanaged_names)?;
         o.vecs.process(&mut pass_meta, &self.output_master, &m.type_all, &m.type_managed_conversion, &o.unmanaged_names, &m.pattern_vec)?;
         o.fns_rust.process(&mut pass_meta, &self.output_master, &m.fns_all, &m.type_all)?;

@@ -4,6 +4,16 @@ using Interop = My.Company.Interop;
 
 public class TestPatternPrimitives
 {
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    public void pattern_ffi_bool_stack(bool x, bool y)
+    {
+        var pair = Interop.pattern_ffi_bool_stack(1, 2, 3, 4, 5, 6, 7, 8, x, y);
+        Assert.Equal(x, pair.x.Is);
+        Assert.Equal(y, pair.y.Is);
+    }
+
     [Fact]
     public void pattern_ffi_bool()
     {

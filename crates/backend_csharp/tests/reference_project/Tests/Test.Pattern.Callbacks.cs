@@ -9,6 +9,17 @@ using Interop = My.Company.Interop;
 public class TestPatternDelegates
 {
     [Fact]
+    public void pattern_callback_flags()
+    {
+        Bool first = true;
+        Bool second = false;
+        Interop.pattern_callback_flags((_, _, _, _, _, _, _, _, x, y) => (first, second) = (x, y));
+
+        Assert.False(first.Is);
+        Assert.True(second.Is);
+    }
+
+    [Fact]
     public void pattern_callback_1_adhoc()
     {
         var x = Interop.pattern_callback_1(value => value + 1, 0);

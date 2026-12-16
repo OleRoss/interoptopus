@@ -36,6 +36,7 @@ pub enum ParamDecorator {
     Ref,
     Out,
     MarshalAs(MarshalAs),
+    MarshalUsing(String),
 }
 
 impl std::fmt::Display for ParamDecorator {
@@ -44,6 +45,7 @@ impl std::fmt::Display for ParamDecorator {
             Self::Ref => write!(f, "ref"),
             Self::Out => write!(f, "out"),
             Self::MarshalAs(m) => write!(f, "[MarshalAs({m})]"),
+            Self::MarshalUsing(t) => write!(f, "[MarshalUsing(typeof({t}))]"),
         }
     }
 }

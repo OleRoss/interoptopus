@@ -53,6 +53,9 @@ impl Pass {
 
             // Create the Type
             let decorators = match kind {
+                TypeKind::TypePattern(TypePattern::Bool) if *type_id == crate::lang::types::csharp::primitive_bool() => {
+                    Decorators { param: Some(ParamDecorator::MarshalUsing("Bool.PrimitiveMarshaller".to_string())), rval: None }
+                }
                 TypeKind::TypePattern(TypePattern::CStrPointer) => {
                     Decorators { param: Some(ParamDecorator::MarshalAs(MarshalAs::LPStr)), rval: Some(RvalDecorator::MarshalUsing("ConstCStrMarshaller".to_string())) }
                 }

@@ -127,8 +127,8 @@ impl Pass {
                 templates.render("dotnet/interop/service_method_returns_service.cs", &ctx)?
             } else {
                 let (args, forward) = service_aware_args(func, types, unmanaged_names, unmanaged_conversion);
-                let rval_unmanaged = rval_unmanaged_name(func, rval_type, unmanaged_names);
-                let rval_suffix = unmanaged_conversion.to_unmanaged_suffix(func.signature.rval);
+                let rval_unmanaged = rval_unmanaged_name(func, rval_type, unmanaged_names, unmanaged_conversion);
+                let rval_suffix = unmanaged_conversion.by_value_to_unmanaged_suffix(func.signature.rval);
                 let is_void = rval_type == "void";
                 let self_args = if args.is_empty() {
                     "nint self".to_string()

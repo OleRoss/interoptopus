@@ -114,8 +114,8 @@ impl Pass {
                 // Sync ctor returning Result-wrapped handle (e.g., Try<Self>).
                 let (args, forward) = service_aware_args(func, types, unmanaged_names, unmanaged_conversion);
                 let rval_type_name = types.get(func.signature.rval).map_or("void", |t| t.name.as_str());
-                let rval_type = rval_unmanaged_name(func, rval_type_name, unmanaged_names);
-                let rval_suffix = unmanaged_conversion.to_unmanaged_suffix(func.signature.rval);
+                let rval_type = rval_unmanaged_name(func, rval_type_name, unmanaged_names, unmanaged_conversion);
+                let rval_suffix = unmanaged_conversion.by_value_to_unmanaged_suffix(func.signature.rval);
 
                 let mut ctx = Context::new();
                 ctx.insert("ffi_name", ffi_name);

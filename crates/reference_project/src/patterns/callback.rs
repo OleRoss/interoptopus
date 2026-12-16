@@ -90,3 +90,16 @@ pub fn pattern_callback_9(x: Pointers) -> i32 {
     x.call(&a, &mut b);
     b
 }
+
+// Exhaust the eight integer argument registers on ARM64 so both flags go on the stack.
+#[allow(clippy::too_many_arguments)]
+pub mod flags {
+    use interoptopus::{callback, ffi};
+
+    callback!(Flags(a: u32, b: u32, c: u32, d: u32, e: u32, f: u32, g: u32, h: u32, x: ffi::Bool, y: ffi::Bool));
+}
+
+#[ffi]
+pub fn pattern_callback_flags(callback: flags::Flags) {
+    callback.call(1, 2, 3, 4, 5, 6, 7, 8, ffi::Bool::FALSE, ffi::Bool::TRUE);
+}

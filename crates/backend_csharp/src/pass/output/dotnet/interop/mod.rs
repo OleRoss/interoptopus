@@ -57,7 +57,7 @@ pub(super) fn unmanaged_args(
         .arguments
         .iter()
         .filter_map(|arg| {
-            let ty_name = unmanaged_names.name(arg.ty)?;
+            let ty_name = unmanaged_conversion.by_value_name(arg.ty, unmanaged_names.name(arg.ty)?);
             Some(format!("{ty_name} {}", arg.name))
         })
         .collect();
@@ -66,7 +66,7 @@ pub(super) fn unmanaged_args(
         .signature
         .arguments
         .iter()
-        .map(|a| format!("{}{}", a.name, unmanaged_conversion.to_managed_suffix(a.ty)))
+        .map(|a| unmanaged_conversion.by_value_to_managed(a.ty, &a.name))
         .collect();
 
     (args.join(", "), forward.join(", "))
@@ -88,7 +88,7 @@ pub(super) fn unmanaged_args_except_last(
         .arguments
         .iter()
         .filter_map(|arg| {
-            let ty_name = unmanaged_names.name(arg.ty)?;
+            let ty_name = unmanaged_conversion.by_value_name(arg.ty, unmanaged_names.name(arg.ty)?);
             Some(format!("{ty_name} {}", arg.name))
         })
         .collect();
@@ -98,15 +98,21 @@ pub(super) fn unmanaged_args_except_last(
         .arguments
         .iter()
         .take(n)
-        .map(|a| format!("{}{}", a.name, unmanaged_conversion.to_managed_suffix(a.ty)))
+        .map(|a| unmanaged_conversion.by_value_to_managed(a.ty, &a.name))
         .collect();
 
     (args.join(", "), forward.join(", "))
 }
 
-/// Returns the unmanaged return type name, or `rval_type` unchanged for `AsIs`/void.
-pub(super) fn rval_unmanaged_name<'a>(func: &Function, rval_type: &'a str, unmanaged_names: &'a output::common::conversion::unmanaged_names::Pass) -> &'a str {
-    unmanaged_names.name(func.signature.rval).map_or(rval_type, String::as_str)
+/// Returns the native type used for a by-value return.
+pub(super) fn rval_unmanaged_name<'a>(
+    func: &Function,
+    rval_type: &'a str,
+    unmanaged_names: &'a output::common::conversion::unmanaged_names::Pass,
+    unmanaged_conversion: &output::common::conversion::unmanaged_conversion::Pass,
+) -> &'a str {
+    let name = unmanaged_names.name(func.signature.rval).map_or(rval_type, String::as_str);
+    unmanaged_conversion.by_value_name(func.signature.rval, name)
 }
 
 /// If the last argument is `AsyncCallback<T>`, returns the inner `TypeId`.

@@ -1,8 +1,27 @@
 [Serializable]
 [StructLayout(LayoutKind.Sequential)]
+[NativeMarshalling(typeof(Bool.Marshaller))]
 {{ visibility }} partial struct Bool
 {
     byte value;
+
+    internal byte ToUnmanaged() => value;
+    internal byte ToPrimitive() => (byte)(Is ? 1 : 0);
+
+    // Rust bool only permits 0 and 1, even when the value came from an ffi::Bool.
+    [CustomMarshaller(typeof(Bool), MarshalMode.ManagedToUnmanagedIn, typeof(PrimitiveMarshaller))]
+    internal static class PrimitiveMarshaller
+    {
+        public static byte ConvertToUnmanaged(Bool managed) => managed.ToPrimitive();
+    }
+
+    // Rust passes Bool as a scalar. On Apple ARM64 a one-byte struct occupies a different stack slot.
+    [CustomMarshaller(typeof(Bool), MarshalMode.Default, typeof(Marshaller))]
+    internal static class Marshaller
+    {
+        public static byte ConvertToUnmanaged(Bool managed) => managed.ToUnmanaged();
+        public static Bool ConvertToManaged(byte value) => new Bool { value = value };
+    }
 }
 
 {{ visibility }} partial struct Bool

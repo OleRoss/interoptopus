@@ -1,4 +1,10 @@
 use crate::lang::TypeId;
+use interoptopus::lang::types::TypeInfo;
+
+// Rust bool and ffi::Bool share the managed type, but only ffi::Bool accepts arbitrary bytes.
+pub(crate) fn primitive_bool() -> TypeId {
+    TypeId::from_id(bool::id().id())
+}
 
 // A C# `string`, and the extra generated types `CStrPtr` and `Utf8String`
 pub const STRING: TypeId = TypeId::new(0xBEA1AB15FD5682B7649431E17CB70B61);

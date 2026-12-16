@@ -88,8 +88,8 @@ impl Pass {
                 templates.render("dotnet/interop/raw_sync.cs", &ctx)?
             } else {
                 let (args, forward) = unmanaged_args(func, unmanaged_names, unmanaged_conversion);
-                let rval_unmanaged = rval_unmanaged_name(func, rval_type, unmanaged_names);
-                let rval_suffix = unmanaged_conversion.to_unmanaged_suffix(func.signature.rval);
+                let rval_unmanaged = rval_unmanaged_name(func, rval_type, unmanaged_names, unmanaged_conversion);
+                let rval_suffix = unmanaged_conversion.by_value_to_unmanaged_suffix(func.signature.rval);
                 let is_void = rval_type == "void";
 
                 let mut ctx = Context::new();
